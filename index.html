@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raipur-Bhilai Dust Mitigation & Aeroshield Dashboard</title>
+  <!-- Google Fonts: Outfit & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons (development bundle) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="logo-area">
+        <div class="logo-icon">
+          <i data-lucide="wind"></i>
+        </div>
+        <div class="logo-text">
+          <h2>AeroShield</h2>
+          <span>NH-53 CORRIDOR</span>
+        </div>
+      </div>
+      
+      <nav class="nav-menu">
+        <button class="nav-item active" data-tab="map">
+          <i data-lucide="map-pin"></i>
+          <span>Live Highway Map</span>
+        </button>
+        <button class="nav-item" data-tab="designer">
+          <i data-lucide="sliders"></i>
+          <span>Aeroshield CAD</span>
+        </button>
+        <button class="nav-item" data-tab="fleet">
+          <i data-lucide="truck"></i>
+          <span>Fleet Manager</span>
+        </button>
+        <button class="nav-item" data-tab="analytics">
+          <i data-lucide="bar-chart-3"></i>
+          <span>Analytics & Savings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-indicator online">
+          <span class="pulse-dot"></span>
+          <span>System Live</span>
+        </div>
+        <div class="version">v1.2.0-beta</div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Top Header -->
+      <header class="top-header">
+        <div class="header-title">
+          <h1>Raipur - Bhilai Dust Mitigation System</h1>
+          <p>Real-time vehicle telemetry & aerodynamic dust deflection control center</p>
+        </div>
+        <div class="header-actions">
+          <div class="weather-widget">
+            <i data-lucide="cloud-sun"></i>
+            <div class="weather-info">
+              <span class="temp">36°C</span>
+              <span class="condition">Raipur WNW 18 km/h</span>
+            </div>
+          </div>
+          <div class="profile-widget">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="Profile" class="avatar">
+            <div class="profile-info">
+              <span class="name">CG-PCB Admin</span>
+              <span class="role">Control Officer</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- KPI Dashboard Grid -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Corridor Avg PM10</span>
+            <div class="kpi-icon pm10-icon"><i data-lucide="cloud-haze"></i></div>
+          </div>
+          <div class="kpi-value-group">
+            <span class="kpi-value" id="kpi-pm10">142</span>
+            <span class="kpi-unit">µg/m³</span>
+          </div>
+          <div class="kpi-footer warning">
+            <i data-lucide="trending-up"></i>
+            <span>+4.2% from yesterday (Poor)</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Active Heavy Vehicles</span>
+            <div class="kpi-icon fleet-icon"><i data-lucide="truck"></i></div>
+          </div>
+          <div class="kpi-value-group">
+            <span class="kpi-value" id="kpi-active-vehicles">42</span>
+            <span class="kpi-unit">Tipper Trucks</span>
+          </div>
+          <div class="kpi-footer info">
+            <i data-lucide="activity"></i>
+            <span>84.2% reporting telemetry</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Fleet Compliance Rate</span>
+            <div class="kpi-icon compliance-icon"><i data-lucide="shield-check"></i></div>
+          </div>
+          <div class="kpi-value-group">
+            <span class="kpi-value" id="kpi-compliance">78</span>
+            <span class="kpi-unit">%</span>
+          </div>
+          <div class="kpi-footer success" id="kpi-compliance-trend">
+            <i data-lucide="trending-up"></i>
+            <span>+12.4% (Tarp & Shield coverage)</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Fuel Saved (Fleet)</span>
+            <div class="kpi-icon energy-icon"><i data-lucide="gauge"></i></div>
+          </div>
+          <div class="kpi-value-group">
+            <span class="kpi-value" id="kpi-fuel-saved">3,842</span>
+            <span class="kpi-unit">Liters</span>
+          </div>
+          <div class="kpi-footer success">
+            <i data-lucide="leaf"></i>
+            <span>~10.1 Tons CO₂ reduced</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Viewports -->
+      <div class="viewport-container">
+        
+        <!-- MODULE 1: LIVE MAP -->
+        <div class="viewport active" id="viewport-map">
+          <div class="grid-layout-map">
+            <!-- Main Map Canvas -->
+            <div class="card map-card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <i data-lucide="navigation"></i>
+                  <h3>Live Corridor Telemetry Map (NH-53)</h3>
+                </div>
+                <div class="map-legend">
+                  <span class="legend-item"><span class="dot compliant"></span>Compliant</span>
+                  <span class="legend-item"><span class="dot warning"></span>Violating</span>
+                  <span class="legend-item"><span class="dot node"></span>IoT Node</span>
+                </div>
+              </div>
+              <div class="map-wrapper">
+                <canvas id="highway-map"></canvas>
+                <!-- Tooltip Overlay -->
+                <div id="map-tooltip" class="map-tooltip hidden"></div>
+              </div>
+              <div class="map-controls">
+                <button id="btn-toggle-traffic" class="btn btn-secondary active"><i data-lucide="shuffle"></i> Sim Traffic</button>
+                <button id="btn-clear-alerts" class="btn btn-secondary"><i data-lucide="bell-off"></i> Clear Alerts</button>
+                <div class="map-slider-group">
+                  <span>Sim Speed:</span>
+                  <input type="range" id="sim-speed-slider" min="1" max="5" value="2">
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Telemetry & Alert Panel -->
+            <div class="card alert-card">
+              <div class="card-header">
+                <i data-lucide="bell"></i>
+                <h3>Real-Time Dispatch Alerts</h3>
+              </div>
+              <div class="alert-list" id="alert-list-container">
+                <!-- Dynamically loaded alert notifications -->
+                <div class="no-alerts">No active critical dust violations.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODULE 2: AEROSHIELD CAD DESIGNER -->
+        <div class="viewport" id="viewport-designer">
+          <div class="grid-layout-designer">
+            <!-- CAD Customizer & Sliders -->
+            <div class="card control-card">
+              <div class="card-header">
+                <i data-lucide="sliders"></i>
+                <h3>Design Parameters</h3>
+              </div>
+              <div class="card-body scrollable">
+                <div class="control-group">
+                  <label for="truck-model">Vehicle Blueprint</label>
+                  <select id="truck-model" class="custom-select">
+                    <option value="tipper">Tata Prima 2825.K (Tipper)</option>
+                    <option value="dumper">Ashok Leyland 3525 (Heavy Hauler)</option>
+                    <option value="opentruck">Standard 10-Wheeler (Open Cargo)</option>
+                  </select>
+                </div>
+
+                <div class="control-divider">Aeroshield Geometry</div>
+
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <label for="shield-height">Shield Height</label>
+                    <span class="control-value" id="val-shield-height">0.80 m</span>
+                  </div>
+                  <input type="range" id="shield-height" class="styled-slider" min="0.1" max="1.5" step="0.05" value="0.80">
+                  <span class="control-help">Optimizes overhead drag deflection.</span>
+                </div>
+
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <label for="shield-angle">Deflector Angle</label>
+                    <span class="control-value" id="val-shield-angle">35°</span>
+                  </div>
+                  <input type="range" id="shield-angle" class="styled-slider" min="15" max="65" step="1" value="35">
+                  <span class="control-help">Bends airflow vectors over cargo bed.</span>
+                </div>
+
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <label for="shield-extension">Rear extension</label>
+                    <span class="control-value" id="val-shield-extension">0.40 m</span>
+                  </div>
+                  <input type="range" id="shield-extension" class="styled-slider" min="0" max="1.0" step="0.05" value="0.40">
+                  <span class="control-help">Reduces turbulence inside cabin-bed gap.</span>
+                </div>
+
+                <div class="control-divider">Material & Features</div>
+
+                <div class="control-group">
+                  <label for="shield-material">Construction Material</label>
+                  <select id="shield-material" class="custom-select">
+                    <option value="aluminum">Aircraft Grade Aluminum (Lightweight)</option>
+                    <option value="polycarbonate">Reinforced Polycarbonate (Impact Resistant)</option>
+                    <option value="fiberglass">FRP / Fiberglass (Cost Effective)</option>
+                    <option value="carbon">Carbon Fiber Prepreg (Ultra Premium)</option>
+                  </select>
+                </div>
+
+                <div class="checkbox-group">
+                  <label class="checkbox-container">
+                    <input type="checkbox" id="gap-seal" checked>
+                    <span class="checkmark"></span>
+                    Flexible Cab-to-Bed Gap Seal
+                  </label>
+                  <span class="checkbox-help">Prevents reverse vortex suction.</span>
+                </div>
+
+                <div class="checkbox-group">
+                  <label class="checkbox-container">
+                    <input type="checkbox" id="vortex-generators">
+                    <span class="checkmark"></span>
+                    Micro Vortex Generators (Trailing Edge)
+                  </label>
+                  <span class="checkbox-help">Breaks down large drag eddies.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- CAD 2D/3D Airflow Simulator Canvas -->
+            <div class="card simulator-card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <i data-lucide="wind"></i>
+                  <h3>Aerodynamic Wind Tunnel Simulator</h3>
+                </div>
+                <div class="sim-legend">
+                  <span class="legend-item"><span class="line air"></span>Airflow Streamline</span>
+                  <span class="legend-item"><span class="line dust"></span>Cargo Dust Particle</span>
+                </div>
+              </div>
+              <div class="sim-wrapper">
+                <canvas id="aeroshield-canvas"></canvas>
+                <!-- Flow Rate overlay -->
+                <div class="flow-overlay">
+                  <span class="label">Simulated Velocity:</span>
+                  <span class="value" id="val-sim-speed">55 km/h</span>
+                </div>
+              </div>
+              <div class="design-metrics-bar">
+                <div class="metric-item">
+                  <span class="metric-label">Drag Coefficient (C<sub>d</sub>)</span>
+                  <span class="metric-val" id="metric-drag-coeff">0.58</span>
+                  <span class="metric-change positive" id="change-drag-coeff">-22.5%</span>
+                </div>
+                <div class="metric-item">
+                  <span class="metric-label">Dust Deflection Efficiency</span>
+                  <span class="metric-val" id="metric-dust-eff">89.4%</span>
+                  <span class="metric-change positive" id="change-dust-eff">Excellent</span>
+                </div>
+                <div class="metric-item">
+                  <span class="metric-label">Estimated Fuel Savings</span>
+                  <span class="metric-val" id="metric-fuel-savings">2.4 L/100km</span>
+                  <span class="metric-change positive" id="change-fuel-savings">Saving ₹288/100km</span>
+                </div>
+                <div class="metric-item">
+                  <span class="metric-label">Investment Payback</span>
+                  <span class="metric-val" id="metric-payback">4.2 Months</span>
+                  <span class="metric-change info">Est. Cost: ₹24,500</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODULE 3: FLEET DIRECTORY & COMPLIANCE -->
+        <div class="viewport" id="viewport-fleet">
+          <div class="card fleet-table-card">
+            <div class="card-header-table">
+              <div class="card-title-group">
+                <i data-lucide="list"></i>
+                <h3>Active Fleet Directory (NH-53 Corridor)</h3>
+              </div>
+              <div class="table-filters">
+                <input type="text" id="fleet-search" placeholder="Search by Truck ID / Operator...">
+                <select id="filter-material" class="table-select">
+                  <option value="all">All Materials</option>
+                  <option value="Iron Ore">Iron Ore</option>
+                  <option value="Coal">Coal</option>
+                  <option value="Cement">Cement</option>
+                  <option value="Slag/Flyash">Slag / Fly Ash</option>
+                </select>
+                <select id="filter-compliance" class="table-select">
+                  <option value="all">All Compliance Status</option>
+                  <option value="compliant">Compliant Only</option>
+                  <option value="warning">Warnings</option>
+                  <option value="violating">Violations Only</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="fleet-table">
+                <thead>
+                  <tr>
+                    <th>Vehicle ID</th>
+                    <th>Operator / Owner</th>
+                    <th>Material Type</th>
+                    <th>Speed</th>
+                    <th>Tarp Cover</th>
+                    <th>AeroShield</th>
+                    <th>Dust Index</th>
+                    <th>Compliance</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="fleet-table-body">
+                  <!-- Generated by vehicles.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODULE 4: ANALYTICS -->
+        <div class="viewport" id="viewport-analytics">
+          <div class="analytics-grid">
+            <div class="card chart-card">
+              <div class="card-header">
+                <i data-lucide="bar-chart-3"></i>
+                <h3>Corridor Dust Mitigation Performance (24hr PM10 Trends)</h3>
+              </div>
+              <div class="chart-wrapper">
+                <svg id="chart-pm10" class="svg-chart"></svg>
+              </div>
+            </div>
+
+            <div class="card chart-card">
+              <div class="card-header">
+                <i data-lucide="pie-chart"></i>
+                <h3>Compliance Violation Breakdown (Weekly)</h3>
+              </div>
+              <div class="chart-wrapper">
+                <svg id="chart-violations" class="svg-chart"></svg>
+              </div>
+            </div>
+
+            <div class="card chart-card wide">
+              <div class="card-header">
+                <i data-lucide="dollar-sign"></i>
+                <h3>Fleet Fuel Cost Savings & Carbon Offset Projections (Annualized)</h3>
+              </div>
+              <div class="chart-wrapper">
+                <svg id="chart-savings" class="svg-chart"></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
